@@ -85,24 +85,16 @@ USE clinica;
 DROP INDEX IF EXISTS idx_citas_fecha ON citas;
 SET @dia = (SELECT DATE(MIN(fecha_hora)) FROM citas
              WHERE estado = 'Programada' AND fecha_hora >= CURDATE() + INTERVAL 1 DAY);
-SET profiling = 1;
 
--- ANTES: type = ALL, recorre toda la tabla (columna r_rows = filas leídas)
-ANALYZE SELECT id_cita, id_doctor, id_paciente, fecha_hora FROM citas
- WHERE fecha_hora >= @dia AND fecha_hora < @dia + INTERVAL 1 DAY AND estado = 'Programada';
-SELECT COUNT(id_paciente) AS citas_del_dia FROM citas
+-- Antes: type = ALL, revisa toda la tabla (rows = filas estimadas)
+EXPLAIN SELECT id_cita, id_doctor, id_paciente, fecha_hora FROM citas
  WHERE fecha_hora >= @dia AND fecha_hora < @dia + INTERVAL 1 DAY AND estado = 'Programada';
 
 CREATE INDEX idx_citas_fecha ON citas (fecha_hora, estado);
 
--- DESPUÉS: type = range, lee solo las citas de ese día
-ANALYZE SELECT id_cita, id_doctor, id_paciente, fecha_hora FROM citas
+-- Después: type = range, revisa solo las citas de ese día
+EXPLAIN SELECT id_cita, id_doctor, id_paciente, fecha_hora FROM citas
  WHERE fecha_hora >= @dia AND fecha_hora < @dia + INTERVAL 1 DAY AND estado = 'Programada';
-SELECT COUNT(id_paciente) AS citas_del_dia FROM citas
- WHERE fecha_hora >= @dia AND fecha_hora < @dia + INTERVAL 1 DAY AND estado = 'Programada';
-
--- Tiempos en segundos: comparar los dos SELECT COUNT
-SHOW PROFILES;
 
 -- Monitoreo general del servidor
 SHOW GLOBAL STATUS WHERE Variable_name IN ('Questions','Slow_queries','Threads_connected','Uptime');
