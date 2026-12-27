@@ -2,7 +2,7 @@
 
 Base de datos para administrar pacientes, doctores, citas e historias clínicas.
 
-**Integrantes:** Isabella Diaz, Stiven, Jhonny Stiven Veandia
+**Integrantes:** Isabella Diaz, Stiven, Jhonny Stiven Velandia
 
 ## Problema
 
