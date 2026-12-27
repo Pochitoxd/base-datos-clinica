@@ -39,7 +39,7 @@ MariaDB 10.4 (XAMPP), con tablas InnoDB, en el puerto 3306.
 
 1. Iniciar Apache y MySQL en XAMPP.
 2. Abrir `http://localhost/phpmyadmin`.
-3. Ejecutar los bloques de `consultas.sql` uno por uno.
+3. 3. Ejecutar `clinica_bd.sql`, que crea la base de datos, las tablas y los usuarios.
 4. En la pestaña **SQL**, ejecutar los bloques de `consultas.sql` uno por uno.
 
 Antes del bloque **FALLA SIMULADA** se debe ejecutar `respaldo.bat`, porque ese bloque elimina tablas.
